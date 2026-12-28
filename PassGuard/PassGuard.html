@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PassGuard - A free browser-based password strength analyzer.">
+  <title>PassGuard | Password Security Analyzer</title>
+  <link rel="stylesheet" href="PassGuard.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo">
+      <span class="logo-icon">⬡</span> PassGuard
+    </a>
+    <span class="privacy">● 100% Private & Local</span>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="tag">CYBERSECURITY TOOL</div>
+      <h1>How Strong Is Your <span>Password?</span></h1>
+      <p>Analyze password strength and estimate how long
+         guessing might take. Your password never leaves
+         your browser.</p>
+    </section>
+
+    <section class="analyzer card">
+
+      <label for="password">Enter your password</label>
+
+      <div class="password-box">
+        <input
+          type="password"
+          id="password"
+          placeholder="Type your password..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button id="togglePassword" type="button">Show</button>
+      </div>
+
+      <div class="strength-heading">
+        <span>Password strength</span>
+        <strong id="strengthText">Not analyzed</strong>
+      </div>
+
+      <div class="progress">
+        <div id="strengthBar"></div>
+      </div>
+
+      <div class="score">
+        <span id="scoreText">0 / 100</span>
+        <span id="lengthText">0 characters</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <small>Estimated online time</small>
+          <h3 id="onlineTime">--</h3>
+        </div>
+        <div class="stat">
+          <small>Estimated offline time</small>
+          <h3 id="offlineTime">--</h3>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <h3>Security checklist</h3>
+
+        <div class="check" id="lengthCheck">○ At least 12 characters</div>
+        <div class="check" id="upperCheck">○ Uppercase letters (A-Z)</div>
+        <div class="check" id="lowerCheck">○ Lowercase letters (a-z)</div>
+        <div class="check" id="numberCheck">○ Numbers (0-9)</div>
+        <div class="check" id="specialCheck">○ Special characters</div>
+        <div class="check" id="uniqueCheck">○ No excessive repetition</div>
+      </div>
+
+      <div class="warning" id="warning" hidden></div>
+
+    </section>
+
+    <section class="generator card">
+      <div class="section-heading">
+        <div>
+          <div class="tag">EXTRA SECURITY</div>
+          <h2>Password Generator</h2>
+        </div>
+        <span>🔐</span>
+      </div>
+
+      <label for="passwordLength">
+        Password length: <strong id="lengthValue">16</strong>
+      </label>
+
+      <input
+        type="range"
+        id="passwordLength"
+        min="8"
+        max="40"
+        value="16"
+      >
+
+      <div class="options">
+        <label><input type="checkbox" id="genUpper" checked> Uppercase</label>
+        <label><input type="checkbox" id="genLower" checked> Lowercase</label>
+        <label><input type="checkbox" id="genNumbers" checked> Numbers</label>
+        <label><input type="checkbox" id="genSymbols" checked> Symbols</label>
+      </div>
+
+      <div class="generated-box">
+        <input
+          id="generatedPassword"
+          readonly
+          placeholder="Your generated password..."
+        >
+        <button id="copyPassword" type="button">Copy</button>
+      </div>
+
+      <button class="primary-btn" id="generatePassword" type="button">
+        Generate Secure Password
+      </button>
+    </section>
+
+    <section class="info card">
+      <h2>How does PassGuard work?</h2>
+      <p>
+        PassGuard analyzes password length, character variety,
+        repetition and common patterns. It estimates the
+        theoretical guessing time using a mathematical model.
+      </p>
+      <p class="note">
+        Estimates are educational approximations, not guarantees.
+        Real password security depends on randomness, leaked
+        passwords, hashing methods and attacker capabilities.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>PassGuard © 2026 | Built with HTML, CSS & JavaScript</p>
+    <p>Your password stays on your device.</p>
+  </footer>
+
+  <script src="PassGuard.js"></script>
+</body>
+</html>
