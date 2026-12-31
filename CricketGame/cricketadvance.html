@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Cricket Game</title>
+  <link rel="stylesheet" href="cricketadvence.css">
+</head>
+<body>
+  <h1>Bat Ball Stump Game</h1>
+  <button class="choice-button" onclick="
+  let computerChoice = generatecomputerchoice();
+  let resultMsg = getresult ('Bat', computerChoice);
+  showresult ('Bat', computerChoice, resultMsg)
+  ">
+    <img class="choice-image" src="/images/cricket game/bat.png" alt="bat button">
+</button>
+
+  <button class="choice-button" onclick="
+  computerChoice = generatecomputerchoice();
+  resultMsg = getresult ('Ball', computerChoice)
+  showresult ('Ball', computerChoice, resultMsg)
+  ">
+    <img class="choice-image" src="/images/cricket game/ball.png" alt="bat button">
+  </button>
+
+  <button class="choice-button" onclick="
+  computerChoice = generatecomputerchoice();
+  resultMsg = getresult ('Stump' , computerChoice)
+  showresult ('Stump', computerChoice, resultMsg)
+  ">
+    <img class="choice-image" src="/images/cricket game/stump.png" alt="bat button">
+  </button>
+
+  <h3 id="user-move"></h3>
+  <h3 id="computer-move"></h3>
+  <h3 id="result"></h3>
+  <h3 id="score"></h3>
+
+  <button onclick="localStorage.clear()
+  resetscore();
+  ">Reset</button>
+
+  <script>
+    let scorestr = localStorage.getItem('score');
+    let score;
+    resetscore(scorestr);
+
+    function resetscore(scorestr) {
+      score = scorestr ? JSON.parse(scorestr) : {
+      win:0,
+      loss:0,
+      tie:0,
+    };
+
+    score.diaplayScore = function (){
+        return `win:${score.win}, loss:${score.loss}, tie:${score.tie}`
+      }
+
+      showresult();
+    }
+  
+    function generatecomputerchoice (){
+        let randomNumber = Math.random() * 3;
+        if (randomNumber > 0 && randomNumber <= 1) {
+            return 'Bat';
+        } else if (randomNumber > 1 && randomNumber <= 2) {
+            return 'Ball';
+        } else {
+            return 'Stump';
+    }
+    }
+
+    function getresult(usermove, computermove){
+      if (usermove === 'Bat'){
+        if (computermove === 'Ball') {
+          score.win++;
+          return 'User won.';
+      } else if (computermove === 'Bat') {
+          score.tie++;
+          return `It's a tie`;
+      } else if (computermove === 'Stump') {
+          score.loss++;
+          return 'Computer has won';
+      }
+    }
+
+      else if (usermove === 'Ball'){
+        if (computermove === 'Ball') {
+          score.tie++;
+          return `It's a tie`;
+      } else if (computermove === 'Bat') {
+        score.loss++;
+          return 'Computer has won';
+      } else if (computermove === 'Stump') {
+        score.win++;
+          return 'User won.';
+      } 
+    }
+
+      else (usermove === 'Stump');
+       {
+        if (computermove === 'Ball') {
+          score.loss++;
+          return 'Computer has won';
+      } else if (computermove === 'Bat') {
+        score.win++;
+          return 'User won.'; 
+      } else if (computermove === 'Stump') {
+        score.tie++;
+          return `It's a tie`;
+      }
+    }
+  }
+
+  function showresult (usermove, computermove, result){
+    localStorage.setItem('score', JSON.stringify(score));
+
+    document.querySelector('#user-move').innerText = usermove ? `You have chosen ${usermove}` : '';
+
+    document.querySelector('#computer-move').innerText = computermove ? `Computer choice is ${computermove}` : '';
+
+    document.querySelector('#result').innerText = result || '';
+
+    document.querySelector('#score').innerText = score.diaplayScore();
+  }
+  </script>
+</body>
+</html>
